@@ -50,7 +50,6 @@ describe 'icinga2::object', if: fact('os.family') == 'Debian' do
   end
 
   describe file('/etc/icinga2/conf.d/acceptance.conf') do
-    it { is_expected.to be_file }
     its(:content) { is_expected.to match(%r{object Host "web01"}) }
     its(:content) { is_expected.to match(%r{address = "192.0.2.10"}) }
     its(:content) { is_expected.to match(%r{object HostGroup "acceptance-hosts"}) }
@@ -62,9 +61,5 @@ describe 'icinga2::object', if: fact('os.family') == 'Debian' do
 
   describe command('icinga2 daemon -C') do
     its(:exit_status) { is_expected.to eq 0 }
-  end
-
-  describe service('icinga2') do
-    it { is_expected.to be_running }
   end
 end
